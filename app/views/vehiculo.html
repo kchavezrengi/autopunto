@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar vehículo · AutoPunto</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-contenido">
+      <a href="/inventario" class="barra-marca"><span class="logo logo-chico" aria-hidden="true">AP</span>AutoPunto</a>
+      <div class="sesion">
+        <span class="usuario-actual">Usuario: <strong id="nombre-usuario"></strong></span>
+        <button id="btn-salir" type="button" class="boton boton-secundario boton-chico">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor contenedor-angosto">
+    <a href="/inventario" class="volver">← Volver al inventario</a>
+    <h1 id="titulo">Registrar vehículo</h1>
+
+    <div id="alerta" class="alerta" role="alert" tabindex="-1" hidden></div>
+
+    <form id="form-vehiculo" class="tarjeta" novalidate hidden>
+      <div class="rejilla">
+        <div class="campo">
+          <label for="placa">Placa</label>
+          <input id="placa" name="placa" type="text" maxlength="6" autocomplete="off" class="mayusculas" placeholder="ABC123">
+          <p class="ayuda">6 letras o números, sin guiones.</p>
+          <p class="error-campo" id="error-placa"></p>
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado">
+            <option value="Disponible" selected>Disponible</option>
+            <option value="Reservado">Reservado</option>
+            <option value="Vendido">Vendido</option>
+          </select>
+          <p class="ayuda" id="nota-vendido" hidden>Un vehículo vendido no puede volver a Disponible ni Reservado.</p>
+          <p class="error-campo" id="error-estado"></p>
+        </div>
+        <div class="campo">
+          <label for="marca">Marca</label>
+          <input id="marca" name="marca" type="text" maxlength="30" autocomplete="off" placeholder="Toyota">
+          <p class="error-campo" id="error-marca"></p>
+        </div>
+        <div class="campo">
+          <label for="modelo">Modelo</label>
+          <input id="modelo" name="modelo" type="text" maxlength="30" autocomplete="off" placeholder="Corolla">
+          <p class="error-campo" id="error-modelo"></p>
+        </div>
+        <div class="campo">
+          <label for="anio">Año</label>
+          <input id="anio" name="anio" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2024">
+          <p class="ayuda" id="ayuda-anio"></p>
+          <p class="error-campo" id="error-anio"></p>
+        </div>
+        <div class="campo">
+          <label for="color">Color</label>
+          <input id="color" name="color" type="text" maxlength="30" autocomplete="off" placeholder="Blanco">
+          <p class="error-campo" id="error-color"></p>
+        </div>
+        <div class="campo">
+          <label for="kilometraje">Kilometraje (km)</label>
+          <input id="kilometraje" name="kilometraje" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="0">
+          <p class="error-campo" id="error-kilometraje"></p>
+        </div>
+        <div class="campo">
+          <label for="precio">Precio (S/)</label>
+          <input id="precio" name="precio" type="text" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="45000.00">
+          <p class="error-campo" id="error-precio"></p>
+        </div>
+      </div>
+
+      <div class="acciones-form">
+        <a href="/inventario" class="boton boton-secundario">Cancelar</a>
+        <button type="submit" class="boton boton-primario" id="btn-guardar">Guardar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="/js/validacion.js"></script>
+  <script src="/js/comun.js"></script>
+  <script src="/js/vehiculo.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "autopunto",
+  "version": "1.0.0",
+  "description": "AutoPunto - Inventario de autos (Node.js, Express y SQLite)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1"
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · AutoPunto</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="pagina-login">
+  <main class="tarjeta-login">
+    <div class="logo" aria-hidden="true">AP</div>
+    <h1>AutoPunto</h1>
+    <p class="subtitulo">Inventario de autos</p>
+
+    <div id="alerta" class="alerta" role="alert" tabindex="-1" hidden></div>
+
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" maxlength="50" autofocus>
+        <p class="error-campo" id="error-usuario"></p>
+      </div>
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="100">
+        <p class="error-campo" id="error-password"></p>
+      </div>
+      <button type="submit" class="boton boton-primario boton-bloque" id="btn-ingresar">Ingresar</button>
+    </form>
+  </main>
+
+  <script src="/js/validacion.js"></script>
+  <script src="/js/comun.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

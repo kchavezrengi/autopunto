@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario · AutoPunto</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-contenido">
+      <a href="/inventario" class="barra-marca"><span class="logo logo-chico" aria-hidden="true">AP</span>AutoPunto</a>
+      <div class="sesion">
+        <span class="usuario-actual">Usuario: <strong id="nombre-usuario"></strong></span>
+        <button id="btn-salir" type="button" class="boton boton-secundario boton-chico">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="encabezado-pagina">
+      <h1>Inventario de vehículos</h1>
+      <a class="boton boton-primario" href="/vehiculos/nuevo" id="btn-nuevo">+ Registrar vehículo</a>
+    </div>
+
+    <div id="alerta" class="alerta" role="status" tabindex="-1" hidden></div>
+
+    <p id="cargando" class="vacio">Cargando inventario…</p>
+    <p id="sin-vehiculos" class="vacio" hidden>No hay vehículos registrados</p>
+
+    <div class="tabla-envoltura">
+      <table id="tabla" class="tabla" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Placa</th>
+            <th scope="col">Marca</th>
+            <th scope="col">Modelo</th>
+            <th scope="col">Año</th>
+            <th scope="col">Color</th>
+            <th scope="col" class="num">Kilometraje</th>
+            <th scope="col" class="num">Precio (S/)</th>
+            <th scope="col">Estado</th>
+            <th scope="col"><span class="solo-lector">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/comun.js"></script>
+  <script src="/js/inventario.js"></script>
+</body>
+</html>
