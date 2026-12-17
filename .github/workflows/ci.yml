@@ -41,3 +41,53 @@ jobs:
 
       - name: Ejecutar pruebas
         run: npm test
+
+  dependencias:
+    name: Dependencias
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+
+      # Falla si hay vulnerabilidades conocidas de severidad alta o crítica.
+      - name: Auditar dependencias (npm audit)
+        run: npm audit --audit-level=high
+
+      # Falla si package.json y package-lock.json no están sincronizados.
+      - name: Verificar lockfile
+        run: npm ci --ignore-scripts
+
+  dependency-review:
+    name: Revisión de dependencias del PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Bloquea PRs que agreguen dependencias con vulnerabilidades altas o críticas.
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  secretos:
+    name: Secretos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historial completo para revisar todos los commits
+
+      # Usa la configuración de .gitleaks.toml (reglas por defecto + excepciones de datos semilla).
+      - name: Buscar secretos (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false

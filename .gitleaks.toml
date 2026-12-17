@@ -1,0 +1,13 @@
+# Configuración de gitleaks: reglas por defecto + excepciones documentadas.
+title = "AutoPunto gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Credenciales de prueba de los usuarios semilla (documentadas en app/README.md, solo entorno local)"
+regexTarget = "line"
+regexes = [
+  '''Admin123!''',
+  '''Inventario2026!''',
+]
